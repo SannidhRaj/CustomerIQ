@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -7,6 +9,8 @@ from sklearn.cluster import AgglomerativeClustering
 from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 st.set_page_config(page_title="CustomerIQ", page_icon="📊", layout="wide")
 
@@ -32,7 +36,7 @@ CHANNELS = {
 
 @st.cache_resource
 def build():
-    df = pd.read_csv("Data/processed_data.csv")
+    df = pd.read_csv(BASE_DIR / "Data" / "processed_data.csv")
     X = pd.get_dummies(df, columns=CATS, dtype=float)
     scaler = StandardScaler().fit(X)
     pca = PCA(n_components=3, random_state=42)
